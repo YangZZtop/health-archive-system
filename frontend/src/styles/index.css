@@ -1,0 +1,243 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* MingCute 图标库 */
+@import '../assets/fonts/MingCute.css';
+
+/* ========== PC端 Shadcn 风格变量 ========== */
+:root {
+  --background: 0 0% 100%;
+  --foreground: 222.2 84% 4.9%;
+  --card: 0 0% 100%;
+  --card-foreground: 222.2 84% 4.9%;
+  --primary: 221.2 83% 53%;
+  --primary-foreground: 210 40% 98%;
+  --secondary: 210 40% 96%;
+  --secondary-foreground: 222.2 47% 11%;
+  --muted: 210 40% 96%;
+  --muted-foreground: 215.4 16% 47%;
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 210 40% 98%;
+  --border: 214.3 31.8% 91.4%;
+  --input: 214.3 31.8% 91.4%;
+  --ring: 221.2 83% 53%;
+  --radius: 0.5rem;
+}
+
+/* ========== 基础样式 ========== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 
+               'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ========== PC端组件样式 ========== */
+@layer components {
+  /* 按钮 */
+  .btn {
+    @apply inline-flex items-center justify-center rounded-md text-sm font-medium 
+           transition-colors focus-visible:outline-none focus-visible:ring-2 
+           focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50;
+  }
+  
+  .btn-primary {
+    @apply btn bg-primary text-primary-foreground hover:bg-primary/90 
+           h-10 px-4 py-2;
+  }
+  
+  .btn-secondary {
+    @apply btn bg-secondary text-secondary-foreground hover:bg-secondary/80 
+           h-10 px-4 py-2;
+  }
+  
+  .btn-destructive {
+    @apply btn bg-destructive text-destructive-foreground hover:bg-destructive/90 
+           h-10 px-4 py-2;
+  }
+  
+  .btn-ghost {
+    @apply btn hover:bg-secondary hover:text-secondary-foreground h-10 px-4 py-2;
+  }
+  
+  .btn-sm {
+    @apply h-8 px-3 text-xs;
+  }
+
+  /* 输入框 */
+  .input {
+    @apply flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 
+           text-sm ring-offset-background placeholder:text-muted-foreground 
+           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring 
+           disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  /* 选择框 */
+  .select {
+    @apply flex h-10 w-full items-center justify-between rounded-md border 
+           border-input bg-background px-3 py-2 text-sm ring-offset-background 
+           focus:outline-none focus:ring-2 focus:ring-ring disabled:cursor-not-allowed 
+           disabled:opacity-50;
+  }
+
+  /* 卡片 */
+  .card {
+    @apply rounded-lg border bg-card text-card-foreground shadow-sm;
+  }
+  
+  .card-header {
+    @apply flex flex-col space-y-1.5 p-6;
+  }
+  
+  .card-title {
+    @apply text-lg font-semibold leading-none tracking-tight;
+  }
+  
+  .card-content {
+    @apply p-6 pt-0;
+  }
+
+  /* 表格 */
+  .table {
+    @apply w-full caption-bottom text-sm;
+  }
+  
+  .table th {
+    @apply h-12 px-4 text-left align-middle font-medium text-muted-foreground 
+           bg-muted/50 border-b;
+  }
+  
+  .table td {
+    @apply p-4 align-middle border-b;
+  }
+  
+  .table tr:hover {
+    @apply bg-muted/50;
+  }
+
+  /* 徽章 */
+  .badge {
+    @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold 
+           transition-colors;
+  }
+  
+  .badge-primary {
+    @apply badge bg-primary/10 text-primary;
+  }
+  
+  .badge-success {
+    @apply badge bg-green-500/10 text-green-600;
+  }
+  
+  .badge-warning {
+    @apply badge bg-yellow-500/10 text-yellow-600;
+  }
+  
+  .badge-destructive {
+    @apply badge bg-destructive/10 text-destructive;
+  }
+}
+
+/* ========== H5端毛玻璃样式 ========== */
+@layer components {
+  .glass-card {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 16px;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+  }
+  
+  .glass-card-deep {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(40px);
+    -webkit-backdrop-filter: blur(40px);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+  }
+  
+  .glass-navbar {
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  }
+  
+  .btn-glass {
+    @apply inline-flex items-center justify-center rounded-xl text-base font-medium 
+           transition-all px-6 py-3;
+    background: rgba(59, 130, 246, 1);
+    color: white;
+    box-shadow: 0 4px 16px rgba(59, 130, 246, 0.3);
+  }
+  
+  .btn-glass:active {
+    transform: scale(0.98);
+    opacity: 0.9;
+  }
+  
+  .btn-glass-secondary {
+    @apply inline-flex items-center justify-center rounded-xl text-base font-medium 
+           transition-all px-6 py-3;
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    color: #0f172a;
+  }
+  
+  .input-glass {
+    @apply w-full rounded-xl text-base;
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    padding: 14px 16px;
+    color: #0f172a;
+    transition: all 0.2s;
+  }
+  
+  .input-glass:focus {
+    background: rgba(255, 255, 255, 0.9);
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    outline: none;
+  }
+  
+  .input-glass::placeholder {
+    color: #94a3b8;
+  }
+}
+
+/* ========== 工具类 ========== */
+@layer utilities {
+  .text-primary-color {
+    color: #0f172a;
+  }
+  
+  .text-secondary-color {
+    color: #475569;
+  }
+  
+  .text-muted-color {
+    color: #94a3b8;
+  }
+  
+  /* 安全区域 */
+  .safe-area-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  
+  .safe-area-top {
+    padding-top: env(safe-area-inset-top);
+  }
+}
